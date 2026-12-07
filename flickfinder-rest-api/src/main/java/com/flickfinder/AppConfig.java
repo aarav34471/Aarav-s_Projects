@@ -22,10 +22,6 @@ public class AppConfig {
 	 * @return The Javalin object that represents the running server.
 	 */
 	public static Javalin startServer(int port) {
-		Javalin app = Javalin.create(config -> {
-			config.staticFiles.add("/public", Location.CLASSPATH);
-		}).start(port);
-
 		// Set up controllers
 		MovieDAO movieDao = new MovieDAO();
 		MovieController movieController = new MovieController(movieDao);
@@ -33,15 +29,17 @@ public class AppConfig {
 		PersonDAO personDao = new PersonDAO();
 		PersonController personController = new PersonController(personDao);
 
-		app.get("/movies/", movieController::getAllMovies);
-		app.get("/movies/{id}", movieController::getMovieById);
-		app.get("/movies/{id}/stars", movieController::getPeopleByMovieId);
+		return Javalin.create(config -> {
+			config.staticFiles.add("/public", Location.CLASSPATH);
 
-		app.get("/people/", personController::getAllPeople);
-		app.get("/people/{id}", personController::getPersonById);
-		app.get("/people/{id}/movies", personController::getMoviesStarringPerson);
+			config.routes.get("/movies/", movieController::getAllMovies);
+			config.routes.get("/movies/{id}", movieController::getMovieById);
+			config.routes.get("/movies/{id}/stars", movieController::getPeopleByMovieId);
 
-		return app;
+			config.routes.get("/people/", personController::getAllPeople);
+			config.routes.get("/people/{id}", personController::getPersonById);
+			config.routes.get("/people/{id}/movies", personController::getMoviesStarringPerson);
+		}).start(port);
 
 	}
 
