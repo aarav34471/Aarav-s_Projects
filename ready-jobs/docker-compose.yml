@@ -36,7 +36,7 @@ services:
       - django
 
   db:
-    image: postgres:latest
+    image: postgres:17
     container_name: dev-db
     ports:
       - 5432:5432

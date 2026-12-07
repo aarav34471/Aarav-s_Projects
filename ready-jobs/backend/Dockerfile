@@ -1,6 +1,6 @@
 #.backend/
 # pull official base image
-FROM python:3.11-slim-bullseye
+FROM python:3.11-slim-trixie
 
 # set work directory
 WORKDIR /srv/app
@@ -10,25 +10,20 @@ ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
 # install dependencies
-RUN pip install --upgrade pip
+RUN pip install --no-cache-dir --upgrade pip setuptools
 COPY ./requirements.txt .
 
-RUN apt-get update && apt-get install -y \
-  gcc \
-  netcat \
-  libpq-dev \
-  postgresql-client \
-  && apt-get clean
+RUN apt-get update && apt-get upgrade -y \
+  && apt-get install -y --no-install-recommends netcat-openbsd \
+  && rm -rf /var/lib/apt/lists/*
 
-# install temp dependencies for build of pyscopg2 etc
 RUN pip install -r requirements.txt
 
 # copy entrypoint.sh
 COPY ./entrypoint.sh .
-RUN chmod +x /srv/app/entrypoint.sh
 
 # copy project
 COPY . .
 
 # run entrypoint.sh
-ENTRYPOINT ["/srv/app/entrypoint.sh"]
+ENTRYPOINT ["sh", "/srv/app/entrypoint.sh"]

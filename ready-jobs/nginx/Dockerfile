@@ -1,5 +1,7 @@
 FROM nginx:stable-alpine
 
+RUN apk upgrade --no-cache
+
 RUN rm /etc/nginx/conf.d/default.conf
 
 COPY /include.websocket /etc/nginx/app/include.websocket
