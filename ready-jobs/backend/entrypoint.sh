@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 if [ "$DATABASE" = "postgres" ]
 then
     echo "Waiting for postgres..."
@@ -11,7 +13,9 @@ then
     echo "PostgreSQL started"
 fi
 
-python manage.py migrate --run-syncdb
+# Apply Django migrations before syncing models that reference their tables.
+python manage.py migrate --noinput
+python manage.py migrate --run-syncdb --noinput
 python manage.py collectstatic --noinput
 
 if [ "$SEED_DATABASE" = "1" ]; then
