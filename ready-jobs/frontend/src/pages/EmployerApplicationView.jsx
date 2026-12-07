@@ -85,9 +85,9 @@ export default function ApplicationView() {
       if (newStatus === "REJECTED"){
         alert("Updated status to REJECTED");
       }
-      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-      const templateId = process.env.REACT_APP_EMAILJS_STATUS_TEMPLATE_ID;
-      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+      const serviceId = import.meta.env.REACT_APP_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.REACT_APP_EMAILJS_STATUS_TEMPLATE_ID;
+      const publicKey = import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
       // find graduate email from fetched grads list
       const grad = gradsData.find(g => g.id === gradId);

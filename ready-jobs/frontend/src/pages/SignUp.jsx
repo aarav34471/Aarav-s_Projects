@@ -83,9 +83,9 @@ export default function SignUp() {
 
     }
 
-    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-    const templateId = process.env.REACT_APP_EMAILJS_WELCOME_TEMPLATE_ID;
-    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+    const serviceId = import.meta.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.REACT_APP_EMAILJS_WELCOME_TEMPLATE_ID;
+    const publicKey = import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
     const data = {
         service_id: serviceId,

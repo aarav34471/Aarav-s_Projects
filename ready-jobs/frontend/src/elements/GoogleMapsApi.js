@@ -1,4 +1,4 @@
-const apiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
+const apiKey = import.meta.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
 export function getDriveTime(origin, destination) {
   return new Promise((resolve, reject) => {
