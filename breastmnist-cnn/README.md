@@ -20,8 +20,10 @@ The notebook also contains five fold-level test AUC values between 0.861 and 0.8
 
 ## Running the Notebook
 
+Use Python 3.11.5 or later.
+
 ```bash
-pip install jupyter matplotlib medmnist numpy scikit-learn torch torchvision
+pip install jupyter matplotlib medmnist numpy scikit-learn "soupsieve>=4.0" torch torchvision
 jupyter lab breastmnist-cnn-analysis.ipynb
 ```
 
